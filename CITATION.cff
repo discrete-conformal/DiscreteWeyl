@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Released into the public domain under CC0 1.0 Universal."
 title: "DiscreteWeyl: Coupled Simplicial Gauge Holonomy, Unconditional Conformal Weyl Metrics, and Non-Dissipative Spectral Steering"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-26
 license: CC0-1.0
 authors:
-• alias: "A. Forest"
+• family-names: "Forest"
+given-names: "A."
