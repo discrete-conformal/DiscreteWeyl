@@ -38,7 +38,6 @@ python python/discrete_weyl_kepler_orbit.py
 
 # 3. Run the PyTorch deep-stack & activation outlier benchmark
 python pytorch/benchmark.py
-Usa el código con precaución.
 
 Explicit Boundaries & Scope
 
