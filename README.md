@@ -1,4 +1,5 @@
 # DiscreteWeyl
+https://doi.org/10.5281/zenodo.25665444
 Zero-axiom Lean 4 formalization and Python/PyTorch suite for coupled simplicial gauge holonomy, unconditional discrete conformal Weyl metrics, and non-dissipative spectral stabilization (CC0 1.0).
 DiscreteWeyl
 
