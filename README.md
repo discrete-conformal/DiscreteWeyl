@@ -31,13 +31,13 @@ Quickstart
 
 bash
 # 1. Verify all Lean 4 proofs
-lake update && lake build
+lake update & lake build
 
 # 2. Run the SU(2) self-consistent orbital & Yamabe curvature simulation
-python python/discrete_weyl_kepler_orbit.py
+python/discrete_weyl_kepler_orbit.py
 
 # 3. Run the PyTorch deep-stack & activation outlier benchmark
-python pytorch/benchmark.py
+pytorch/benchmark.py
 
 Explicit Boundaries & Scope
 
