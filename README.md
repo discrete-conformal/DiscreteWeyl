@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org)](https://doi.org)
 [![License: CC0-1.0](https://shields.io)](http://creativecommons.org)
-
+[![Verify DiscreteWeyl v2](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml/badge.svg)](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml)
 **Zero-axiom Lean 4 formalizations (14 coupled modules) and Python / PyTorch implementations for non-dissipative neural stabilization, surge-proof causal state tracking, and unconditionally valid discrete conformal geometry.**
 
 ---
