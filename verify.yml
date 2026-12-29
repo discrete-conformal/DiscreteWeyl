@@ -1,0 +1,60 @@
+name: Verify DiscreteWeyl v2
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verify-lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private repository
+        uses: actions/checkout@v4
+
+      - name: Verify Zero 'sorry' or 'admit' in Lean files
+        run: |
+          if grep -rnE '\b(sorry|admit)\b' DiscreteWeyl/; then
+            echo "ERROR: Found 'sorry' or 'admit' in DiscreteWeyl/"
+            exit 1
+          fi
+          echo "Clean: Zero sorry/admit statements found across all 14 modules."
+
+      - name: Install elan & Lean 4.14.0 via GitHub CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo leanprover/elan --pattern "*x86_64-unknown-linux-gnu.tar.gz"
+          tar -xzf elan-x86_64-unknown-linux-gnu.tar.gz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.14.0
+          rm -f elan-init elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Generate manifest, fetch Mathlib cache & build all 14 Lean modules
+        run: |
+          lake update -R
+          lake exe cache get!
+          lake build
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install NumPy & PyTorch
+        run: |
+          pip install --no-cache-dir numpy
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+
+      - name: Run all 7 Python & PyTorch scripts
+        run: |
+          python python/kepler_weyl_soliton_4d.py
+          python python/unified_substrate_demo.py
+          python python/singularity_pinch_test.py
+          python python/benchmark_vs_baselines.py
+          python python/quaternionic_weyl_inference.py
+          python python/weyl_active_inference_v2.py
+          PYTHONPATH=. python pytorch/benchmark.py
+
+
+         
