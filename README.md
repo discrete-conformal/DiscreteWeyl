@@ -46,9 +46,9 @@ DiscreteWeyl 2.0 closes a continuous feedback loop across three coupled layers�
 ## Verified Empirical Benchmarks
 
 ### 1. Singularity Pinch Test (v₀ = 0 vs. v₀ = 1/14 > 1/15)
-Under an adversarial SU(2) Wilson frustration lockout (χ → 2.0) at Vertex 0 of an icosahedral sphere (V=12, E=30, F=20), unregularized flow (v₀ = 0) blows up \(r_{\max}/r_{\min}\) by five orders of magnitude (ill-conditioning the discrete Laplacian by > 10¹⁰), whereas v₀ = 1/14 > 1/15 saturates strictly below 4 with exact Gauss–Bonnet conservation:
+Under an adversarial SU(2) Wilson frustration lockout (χ → 2.0) at Vertex 0 of an icosahedral sphere (V=12, E=30, F=20), unregularized flow (v₀ = 0) blows up \$r_{\max}/r_{\min}$ by five orders of magnitude (ill-conditioning the discrete Laplacian by > 10¹⁰), whereas v₀ = 1/14 > 1/15 saturates strictly below 4 with exact Gauss–Bonnet conservation:
 
-| Step | Unreg \(r_{\max}/r_{\min}\) (v₀=0) | Unreg GB Error | DiscreteWeyl \(r_{\max}/r_{\min}\) (v₀=1/14) | DiscreteWeyl GB Error |
+| Step | Unreg \$r_{\max}/r_{\min}$ (v₀=0) | Unreg GB Error | DiscreteWeyl \(r_{\max}/r_{\min}\) (v₀=1/14) | DiscreteWeyl GB Error |
 | :---: | :---: | :---: | :---: | :---: |
 | **1** | `1.25` | `8.88e-15` | `1.2125` (bounded) | `1.42e-14` |
 | **20** | `22.99` | `1.42e-14` | `3.5300` (bounded) | `1.07e-14` |
