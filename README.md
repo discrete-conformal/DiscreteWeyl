@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25762021.svg)](https://doi.org/10.5281/zenodo.25762021)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey)](http://creativecommons.org/publicdomain/zero/1.0/)
 [![Verify DiscreteWeyl v2](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml/badge.svg)](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml)
-**Zero-axiom Lean 4 formalizations (14 coupled modules) and Python / PyTorch implementations for non-dissipative neural stabilization, surge-proof causal state tracking, and unconditionally valid discrete conformal geometry.**
+**Zero-axiom Lean 4 formalizations (16 coupled modules) and Python / PyTorch implementations for non-dissipative neural stabilization, surge-proof causal state tracking, and unconditionally valid discrete conformal geometry.**
 
 ---
 
@@ -39,6 +39,8 @@ DiscreteWeyl 2.0 closes a continuous feedback loop across three coupled layers�
 2. **Measure Non-Abelian Frustration & Gate Commits (`SimplicialGauge.lean`, `GaugeToMetric.lean`, `CoherenceGate.lean`):** Parallel transport across 2- and 3-simplices enforces exact 3D Bianchi conservation and computes $SU(2)$ Wilson loop frustration $\chi$. Combined with surprise entropy $\varepsilon$ and inner-product directional coherence $R(A, G) \in [0, 1]$, the **Participatory Render Law** ($\Delta = \alpha_{\text{imp}} R e^{-S}$) regulates metric updates.
 3. **Lock In Non-Degenerate Conformal Geometry (`ConformalMetric.lean`, `SpectralFeedback.lean`, `OrbitalInvariants.lean`):** EMA-smoothed commit rates $\rho_v \in [0, 1]$ map to Feng Luo vertex scales $r_v = (v_0 + \rho_v)^{-1/2}$. Any baseline $v_0 > 1/15$ guarantees $r_{\max} < 4 r_{\min}$ forever—preventing singularity pinches and preserving discrete Gauss–Bonnet curvature ($\sum K_v = 4\pi$).
 4. **Route & Shield Across Scales (`Quaternion4D.lean`, `MultiScale.lean`, `SolitonScaling.lean`, `AdvectionSimplex.lean`, `Lyapunov.lean`):** States evolve via cross-product-free $S^3$ Levi-Civita parallel transport, nonlinear KAM twists, mass-conserving simplex advection, energy-normalized Givens inter-band shock shielding, and discrete-time $O(d)$ Lyapunov descent.
+5. **Close the Bidirectional Latent–600-Cell Loop (`LatentTo600Cell.lean`, `ReggeToWeyl.lean`):** Forward projection $\Pi_F : \mathbb{R}^{24} \to \Delta^{119}$ and inverse barycentric lift $\Pi^{-1} : \Delta^{119} \to \mathbb{H}$ commute identically with the 120-element binary icosahedral group $2I \subset SU(2)$, while backward curvature braking $\Pi_B$ maps 600-cell Regge curvature dispersion $\sigma^2(K)$ into bounded conformal step scales $\text{weylScale} = (v_0 + \rho_K)^{-1/2}$ with adiabatic KAM twist drift bounded by $\alpha_{\text{imp}} \cdot \text{abs}(\Delta r^2)$.
+
 ---
 
 ## Verified Empirical Benchmarks
@@ -63,19 +65,32 @@ Trained **only** on clean multi-band trajectories (`T=64`, `dim=36`) and evaluat
 | `StandardGRU` | 7,116 | `0.0690 ± 0.0025` | `0.0698 ± 0.0019` | `0.2216 ± 0.0019` |
 | `CausalTransformer` | 27,912 | `0.0067 ± 0.0008` | `0.0226 ± 0.0025` | `0.3167 ± 0.0177` |
 
+### 3. Bidirectional $\mathbb{R}^{24} \leftrightarrow S^3 \leftrightarrow \Delta^{119}$ (600-Cell) Functor Bridge
+Verifies 120-vertex binary icosahedral ($2I$) group closure (`14,400` pairs), forward/inverse equivariance (`LatentTo600Cell.lean`), shift-invariant Regge curvature braking (`ReggeToWeyl.lean`), and adiabatic non-autonomous KAM drift bounds (`python/latent_to_600cell_bridge.py`):
+
+| Invariant / Diagnostic | Verified Value | Lean 4 Guarantee |
+| :--- | :---: | :--- |
+| **Scale Invariance Error** | `6.94e-17` | `normalizeQuat_scale_invariant` |
+| **Forward $2I$ Equivariance Error ($\Pi_F$)** | `5.55e-17` | `projectTo600Cell_group_equivariant` |
+| **Inverse $2I$ Equivariance Error ($\Pi^{-1}$)** | `2.78e-16` | `barycenterQuat_left_equivariant` |
+| **Curvature Shift Invariance ($\sigma^2(K+c)$)** | `7.59e-19` | `curvAnisotropy_shift_invariant` |
+| **Gravitational Braking (`weylScale`)** | `1.9980 -> 1.9608` (bounded) | `reggeToWeylScale_anti_mono` |
+| **Adiabatic KAM Twist Drift** | `6.60e-05 <= 1.46e-04` | `kamTwist_step_drift_bound` |
+
+
 * **Takeaway:** Removing the S³ quaternion routing and Givens shock shield (`Ablated`) worsens MSE by **+22% to +27%** across all regimes. Against `CausalTransformer`, `DiscreteWeylNet` uses **3.9x fewer parameters** and cuts RegimeShift error by **23.7%** with **7x lower seed variance**.
 
 ---
 
 ## Quickstart & Verification
 
-### 1. Verify All 14 Lean 4 Modules
+### 1. Verify All 16 Lean 4 Modules
 Requires Lean `v4.14.0` and Mathlib (`-DautoImplicit=false`):
 ```bash
 lake exe cache get && lake build
 ```
 
-### 2. Run All 6 Python / PyTorch Reference Simulations
+### 2. Run All 8 Python / PyTorch Reference Simulations
 ```bash
 python python/kepler_weyl_soliton_4d.py
 python python/unified_substrate_demo.py
@@ -83,6 +98,8 @@ python python/singularity_pinch_test.py
 python python/benchmark_vs_baselines.py
 python python/quaternionic_weyl_inference.py
 python python/weyl_active_inference_v2.py
+python python/latent_to_600cell_bridge.py
+PYTHONPATH=. python pytorch/benchmark.py
 ```
 
 ---
@@ -104,7 +121,9 @@ DiscreteWeyl/
 ├── MultiScale.lean          # Energy-normalized Givens inter-band shock insulation
 ├── Quaternion4D.lean        # Cross-product-free S^3 Levi-Civita transport, SU(2) & SO(4) Hopf invariants
 ├── CoherenceGate.lean       # Inner-product directional coherence R(A, G) shock gating
-└── UnifiedEngine.lean       # Master theorem (`discrete_weyl_co_emergence`) coupling all 14 modules
+├── LatentTo600Cell.lean     # Bidirectional 2I-equivariant R^24 <-> S^3 <-> Delta^119 functor & KAM drift
+├── ReggeToWeyl.lean         # Backward 120-vertex Regge curvature braking & [0, 1) firewall
+└── UnifiedEngine.lean       # Master theorem (`discrete_weyl_co_emergence`) coupling all subsystems
 
 python/
 ├── kepler_weyl_soliton_4d.py       # 4D S^3 Quaternion-Weyl binary orbit & Regge action simulation
@@ -112,13 +131,19 @@ python/
 ├── singularity_pinch_test.py       # Unregularized (v_0=0) vs. DiscreteWeyl (v_0 > 1/15) pinch test
 ├── benchmark_vs_baselines.py       # 3-seed PyTorch comparison & geometric ablation vs. GRU / Transformer
 ├── quaternionic_weyl_inference.py  # Standalone Quaternionic Weyl Inference cell (PyTorch)
-└── weyl_active_inference_v2.py     # Multi-scale Active Inference cell with Givens shock shield (PyTorch)
+├── weyl_active_inference_v2.py     # Multi-scale Active Inference cell with Givens shock shield (PyTorch)
+└── latent_to_600cell_bridge.py     # Closed-loop R^24 <-> S^3 <-> Delta^119 600-cell functor verification
+
+pytorch/
+├── kam_stabilizer.py               # Standalone O(d) HybridKAMStabilizer nn.Module
+└── benchmark.py                    # Spike dispersion & 48-layer gradient preservation benchmark
 
 docs/
 ├── AI_AND_DEEP_LEARNING.md
 ├── DISTRIBUTED_SYSTEMS.md
 └── DISCRETE_GEOMETRY_PHYSICS.md
 ```
+
 
 ---
 
