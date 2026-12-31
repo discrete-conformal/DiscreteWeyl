@@ -14,6 +14,8 @@ import DiscreteWeyl.Lyapunov
 import DiscreteWeyl.MultiScale
 import DiscreteWeyl.Quaternion4D
 import DiscreteWeyl.CoherenceGate
+import DiscreteWeyl.LatentTo600Cell
+import DiscreteWeyl.ReggeToWeyl
 
 namespace DiscreteWeyl.UnifiedEngine
 
