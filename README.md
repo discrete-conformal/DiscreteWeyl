@@ -15,7 +15,7 @@ Across deep learning, distributed consensus, and physical simulation, systems fa
 2. **Clock & State Corruption Under Load (Distributed Systems):** When traffic or state load spikes unexpectedly, architectures that couple throughput metrics directly to logical clocks or consensus logs risk phase locking and ordering failures.
 3. **Mesh Pinching & Numerical Blow-Up (Simulation & Geometry):** In adaptive triangulated meshes, sharp curvature or density gradients collapse conformal vertex scales ($r_v \to 0$), ill-conditioning the discrete Laplacian and breaking discrete Gauss–Bonnet curvature.
 
-**DiscreteWeyl 2.0** upgrades the v1 7-module static geometry into a **14-module coupled dynamical engine**. Every mathematical claim is formally verified in **Lean 4** (`-DautoImplicit=false`) with **zero `sorry`s and zero custom axioms**, paired with standalone **NumPy** and **PyTorch** implementations.
+**DiscreteWeyl 2.0** upgrades the v1 7-module static geometry into a **16-module coupled dynamical engine**. Every mathematical claim is formally verified in **Lean 4** (`-DautoImplicit=false`) with **zero `sorry`s and zero custom axioms**, paired with standalone **NumPy** and **PyTorch** implementations.
 
 ---
 
@@ -65,6 +65,8 @@ Trained **only** on clean multi-band trajectories (`T=64`, `dim=36`) and evaluat
 | `StandardGRU` | 7,116 | `0.0690 ± 0.0025` | `0.0698 ± 0.0019` | `0.2216 ± 0.0019` |
 | `CausalTransformer` | 27,912 | `0.0067 ± 0.0008` | `0.0226 ± 0.0025` | `0.3167 ± 0.0177` |
 
+* **Takeaway:** Removing the $S^3$ quaternion routing and Givens shock shield (`Ablated`) worsens MSE by **+22% to +27%** across all regimes. Against `CausalTransformer`, `DiscreteWeylNet` uses **3.9x fewer parameters** and cuts RegimeShift error by **23.7%** with **7x lower seed variance**.
+
 ### 3. Bidirectional $\mathbb{R}^{24} \leftrightarrow S^3 \leftrightarrow \Delta^{119}$ (600-Cell) Functor Bridge
 Verifies 120-vertex binary icosahedral ($2I$) group closure (`14,400` pairs), forward/inverse equivariance (`LatentTo600Cell.lean`), shift-invariant Regge curvature braking (`ReggeToWeyl.lean`), and adiabatic non-autonomous KAM drift bounds (`python/latent_to_600cell_bridge.py`):
 
@@ -77,8 +79,7 @@ Verifies 120-vertex binary icosahedral ($2I$) group closure (`14,400` pairs), fo
 | **Gravitational Braking (`weylScale`)** | `1.9980 -> 1.9608` (bounded) | `reggeToWeylScale_anti_mono` |
 | **Adiabatic KAM Twist Drift** | `6.60e-05 <= 1.46e-04` | `kamTwist_step_drift_bound` |
 
-
-* **Takeaway:** Removing the S³ quaternion routing and Givens shock shield (`Ablated`) worsens MSE by **+22% to +27%** across all regimes. Against `CausalTransformer`, `DiscreteWeylNet` uses **3.9x fewer parameters** and cuts RegimeShift error by **23.7%** with **7x lower seed variance**.
+* **Takeaway:** Both directions of the $\mathbb{R}^{24} \leftrightarrow \Delta^{119}$ projection bridge preserve binary icosahedral ($2I$) group symmetry to floating-point machine precision (`~1e-16`), while 600-cell Regge curvature spikes smoothly brake the conformal step scale and keep per-step KAM frequency drift strictly inside the adiabatic bound (`6.60e-05 <= 1.46e-04`).
 
 ---
 
