@@ -25,5 +25,7 @@ lean_lib «DiscreteWeyl» where
     `DiscreteWeyl.MultiScale,
     `DiscreteWeyl.Quaternion4D,
     `DiscreteWeyl.CoherenceGate,
+    `DiscreteWeyl.LatentTo600Cell,
+    `DiscreteWeyl.ReggeToWeyl,
     `DiscreteWeyl.UnifiedEngine
   ]
