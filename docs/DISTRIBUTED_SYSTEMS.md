@@ -1,8 +1,8 @@
 # Field Guide: Distributed Systems & Asynchronous Consensus
 
 **Relevant Files:**
-* **Simulation:** [`python/unified_substrate_demo.py`](../python/unified_substrate_demo.py)
-* **Formal Proofs:** [`DiscreteWeyl/ProjectiveFiber.lean`](../DiscreteWeyl/ProjectiveFiber.lean) | [`DiscreteWeyl/SimplicialGauge.lean`](../DiscreteWeyl/SimplicialGauge.lean) | [`DiscreteWeyl/GaugeToMetric.lean`](../DiscreteWeyl/GaugeToMetric.lean) | [`DiscreteWeyl/KAMActionAngle.lean`](../DiscreteWeyl/KAMActionAngle.lean) | [`DiscreteWeyl/CoherenceGate.lean`](../DiscreteWeyl/CoherenceGate.lean)
+* **Simulations & Verification:** [`python/unified_substrate_demo.py`](../python/unified_substrate_demo.py) | [`python/verify_spacetime_extension.py`](../python/verify_spacetime_extension.py)
+* **Formal Proofs:** [`DiscreteWeyl/ProjectiveFiber.lean`](../DiscreteWeyl/ProjectiveFiber.lean) | [`DiscreteWeyl/SimplicialGauge.lean`](../DiscreteWeyl/SimplicialGauge.lean) | [`DiscreteWeyl/GaugeToMetric.lean`](../DiscreteWeyl/GaugeToMetric.lean) | [`DiscreteWeyl/KAMActionAngle.lean`](../DiscreteWeyl/KAMActionAngle.lean) | [`DiscreteWeyl/CoherenceGate.lean`](../DiscreteWeyl/CoherenceGate.lean) | [`DiscreteWeyl/LorentzSpinorUnfolding.lean`](../DiscreteWeyl/LorentzSpinorUnfolding.lean)
 
 ---
 
@@ -12,11 +12,12 @@ When local traffic, telemetry, or state load spikes unexpectedly, systems that c
 
 ---
 
-## 2. How DiscreteWeyl 2.0 Solves It
+## 2. How DiscreteWeyl Solves It
 
 1. **Projective Fiber-Base Separation ($\mathbb{Z} \times \mathbb{R}/\mathbb{Z}$):** Local node state factors into an unbounded integer load fiber ($\mathbb{Z}$) and a compact circle clock ($\mathbb{Z}/N\mathbb{Z}$ or irrational $\mathbb{R}/\mathbb{Z}$ advancing by golden-ratio winding $\varphi^{-1} = \frac{\sqrt{5}-1}{2}$). Arbitrary integer load surges (`+15,000,000`) leave clocks and novelty journals bit-for-bit untouched.
 2. **Edge-Triggered Append-Only Journals:** Nodes compute circular chord distances between defect rays. When novelty exceeds $\delta_{\text{nov}}$, the node appends `(tick, defect_ray)` to an immutable log without halting execution.
-3. **Lock-Free Entropy Quarantine ($L = \alpha_{\text{imp}} \cdot R \cdot e^{-S}$):** Nodes fuse state into a shared $\mathbb{S}^3$ conformal world-model weighted by inner-product directional coherence $R(A, G) \in [0, 1]$ and exponential surprise/frustration damping $e^{-S}$ ($S = \beta_{\text{gauge}}\chi + \beta_{\text{surp}}\varepsilon$). Corrupted or chaotic nodes drop to $e^{-S} \approx 0.00$ immediately on onset—automatically isolating them without voting rounds or central locks.
+3. **Lock-Free Entropy Quarantine ($\Delta = \alpha_{\text{imp}} \cdot R \cdot e^{-S}$):** Nodes fuse state into a shared $\mathbb{S}^3$ conformal world-model weighted by inner-product directional coherence $R(A, G) \in [0, 1]$ and exponential surprise/frustration damping $e^{-S}$ ($S = \beta_{\text{gauge}}\chi + \beta_{\text{surp}}\varepsilon$). Corrupted or chaotic nodes drop to $e^{-S} \approx 0.00$ immediately on onset—automatically isolating them without voting rounds or central locks.
+4. **Subluminal Conformal Horizons & $4\pi$ Cycle Parity (`LorentzSpinorUnfolding.lean`):** Comparing conformal vertex scales $r_i = (v_0 + \rho_i)^{-1/2}$ between idle ($\rho_1 = 0$) and heavily committed ($\rho_2 = 1$) nodes via rapidity $\eta = \log(r_1/r_2)$ enforces a strict causal propagation bound ($\|\eta\| < \log 4$, maximum boost speed $\beta < \frac{15}{17}c$) whenever $v_0 > 1/15$. Meanwhile, the 24 order-10 decagonal generators of $2I \subset \mathbb{S}^3$ ($g^5 = -1, g^{10} = +1$) provide built-in $\mathbb{Z}_2$ double-cover parity tracking across full $2\pi$ observable $SO(3)$ cycles without extra counter overhead.
 
 ---
 
@@ -47,6 +48,7 @@ Evaluates 3 asynchronous nodes (`NodeA_Spatial`, `NodeB_Symbolic`, `NodeC_Sensor
 * `DiscreteWeyl.ProjectiveFiber.irr_fract_orbit_injective` & `DiscreteWeyl.KAMActionAngle.golden_winding_irrational`: Proves irrational golden winding never repeats modulo $1$ ($n \cdot \omega \notin \mathbb{Z}$ for $n > 0$), preventing periodic phase-locking deadlocks.
 * `DiscreteWeyl.SimplicialGauge.nonabelian_bianchi_3d_simplex` & `wilsonTrace_gauge_invariant`: Enforces gauge-invariant holonomy closure across distributed simplex topologies.
 * `DiscreteWeyl.GaugeToMetric.participatory_bridge_preserves_weyl_metric`: Proves that coupling gauge frustration, surprise entropy, and directional coherence preserves strict Feng Luo triangle bounds for all time.
+* `DiscreteWeyl.LorentzSpinorUnfolding.conformalRapidity_lightcone_bound` & `spinor_4pi_identity`: Proves subluminal conformal rapidity ($\|\eta\| < \log 4$) across asynchronous commit rates and $4\pi$ double-cover periodicity ($g^5 = -1, g^{10} = +1$).
 
 ---
 
@@ -54,6 +56,7 @@ Evaluates 3 asynchronous nodes (`NodeA_Spatial`, `NodeB_Symbolic`, `NodeC_Sensor
 
 ```bash
 python python/unified_substrate_demo.py
+python python/verify_spacetime_extension.py
 ```
 
 ---
@@ -62,4 +65,3 @@ python python/unified_substrate_demo.py
 
 * **Not a disk-persisted Raft/Paxos database:** `ProjectiveFiber` provides the mathematical state-transition kernel and surge-invariant causal clock; network transport, disk serialization, and cryptographic signatures are out of scope.
 * **Eventual geometric consensus:** Nodes converge via continuous conformal-coherence coupling rather than discrete-slot commit barriers.
-
