@@ -1,4 +1,4 @@
-name: Verify DiscreteWeyl v2
+name: Verify DiscreteWeyl v3
 
 on:
   push:
@@ -8,7 +8,7 @@ jobs:
   verify-lean-and-python:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout private repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Verify Zero 'sorry' or 'admit' in Lean files
@@ -17,7 +17,7 @@ jobs:
             echo "ERROR: Found 'sorry' or 'admit' in DiscreteWeyl/"
             exit 1
           fi
-          echo "Clean: Zero sorry/admit statements found across all 14 modules."
+          echo "Clean: Zero sorry/admit statements found across all 23 modules."
 
       - name: Install elan & Lean 4.14.0 via GitHub CLI
         env:
@@ -29,7 +29,7 @@ jobs:
           rm -f elan-init elan-x86_64-unknown-linux-gnu.tar.gz
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Generate manifest, fetch Mathlib cache & build all 14 Lean modules
+      - name: Generate manifest, fetch Mathlib cache & build all 23 Lean modules
         run: |
           lake update -R
           lake exe cache get!
@@ -46,7 +46,7 @@ jobs:
           pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 
 
-      - name: Run all 8 Python & PyTorch scripts
+      - name: Run all 15 Python & PyTorch scripts
         run: |
           python python/kepler_weyl_soliton_4d.py
           python python/unified_substrate_demo.py
@@ -56,6 +56,15 @@ jobs:
           python python/weyl_active_inference_v2.py
           python python/latent_to_600cell_bridge.py
           PYTHONPATH=. python pytorch/benchmark.py
+          python python/verify_spacetime_extension.py
+          PYTHONPATH=. python pytorch/fiber_base_equivariant_layer.py
+          python python/spinor_interference_600cell.py
+          python python/sm_breaking_demo.py
+          python python/test_ringdown_echoes.py
+          python python/vacuum_dispersion_600cell.py
+          python python/cosmological_bounce_600cell.py
+
+          
 
 
          
