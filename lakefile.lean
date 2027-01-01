@@ -27,5 +27,13 @@ lean_lib «DiscreteWeyl» where
     `DiscreteWeyl.CoherenceGate,
     `DiscreteWeyl.LatentTo600Cell,
     `DiscreteWeyl.ReggeToWeyl,
+    `DiscreteWeyl.LorentzSpinorUnfolding,
+    `DiscreteWeyl.DimensionalReduction,
+    `DiscreteWeyl.StandardModelFiber,
+    `DiscreteWeyl.AnomalyAndBreaking,
+    `DiscreteWeyl.ImpedanceAndPredictions,
+    `DiscreteWeyl.ContinuumConvergence,
+    `DiscreteWeyl.SpacetimeExtension,
     `DiscreteWeyl.UnifiedEngine
+
   ]
