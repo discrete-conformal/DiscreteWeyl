@@ -46,14 +46,27 @@ y = stabilizer(torch.randn(8, 128, 512))  # Preserves shape, dtype, and L2 norm
 ```
 
 ### Option B: `DiscreteWeylCell` (Multi-Band Quaternionic Sequence & Active Inference Cell)
-Designed for non-stationary, multi-sensor, or continual-learning sequence tasks where $d$ is divisible by $4 \times \text{num\_bands}$:
+Designed for non-stationary, multi-sensor, or continual-learning sequence tasks where $d$ is divisible by $4 \times \mathrm{num\_bands}$:
 
-1. **Nonlinear KAM Twist on $S^3$ (`Quaternion4D.lean`):** Reshapes each frequency band into unit-quaternion blocks ($S^3 \cong SU(2)$) and applies a strictly monotonic amplitude-dependent rotation $\theta = \sigma(g)(\omega_{b,k} + \delta\omega_{b,k} + \alpha_{\text{imp}} \ln(1 + r^2))$ around golden-ratio Hopf axes, avoiding 3D gimbal lock and periodic frequency locking.
+1. **Nonlinear KAM Twist on $S^3$ (`Quaternion4D.lean`):** Reshapes each frequency band into unit-quaternion blocks ($S^3 \cong SU(2)$) and applies a strictly monotonic amplitude-dependent rotation around golden-ratio Hopf axes, avoiding 3D gimbal lock and periodic frequency locking:
+
+   $$\theta = \sigma(g)\bigl(\omega_{b,k} + \delta\omega_{b,k} + \alpha_{\mathrm{imp}} \ln(1 + r^2)\bigr)$$
+
 2. **Coprime Single-Cycle Symplectic Mixing (`KAMActionAngle.lean`):** Mixes quaternion blocks along a single-cycle coprime permutation (`gcd(stride, quats_per_band) == 1`), guaranteeing ergodic information mixing across the entire band without central bottlenecks.
+
 3. **Energy-Normalized Givens Inter-Band Shock Shield (`MultiScale.lean`):** Couples adjacent fast and slow bands via a 2D Givens rotation with angle:
-   $$\psi = \frac{\pi}{2} \cdot 0.35 \cdot \frac{R_{\text{coh}}}{1 + \|u_{\text{fast}}\|^2}$$
-   Because $|\psi|(1 + \|u_{\text{fast}}\|^2) \le \frac{\pi}{2}$ holds unconditionally, total two-band energy $\frac{1}{2}(\|u_{\text{fast}}\|^2 + \|u_{\text{slow}}\|^2)$ is conserved identically while a `+40x` burst in $u_{\text{fast}}$ shrinks $\psi \propto \|u_{\text{fast}}\|^{-2}$, shielding slow memory from shock spillover.
-4. **Directional Coherence & Conformal Step Gating (`CoherenceGate.lean`, `ConformalMetric.lean`):** Computes inner-product alignment $R_{\text{coh}} = \frac{|\langle A, G \rangle|}{\|A\|\|G\|} \in [0, 1]$ between a learned actualizer $A$ and driving gradient $G = -\text{err}$, throttling update step size via $r_{\text{scale}} = (v_0 + \rho_{\text{next}})^{-1/2}$ ($v_0 > 1/15$) and excess-surprise gating $e^{-S_{\text{tot}}}$.
+
+   $$\psi = \frac{\pi}{2} \cdot 0.35 \cdot \frac{R_{\mathrm{coh}}}{1 + \lVert u_{\mathrm{fast}}\rVert^2}$$
+
+   Because $\lvert\psi\rvert(1 + \lVert u_{\mathrm{fast}}\rVert^2) \le \frac{\pi}{2}$ holds unconditionally, total two-band energy $\frac{1}{2}(\lVert u_{\mathrm{fast}}\rVert^2 + \lVert u_{\mathrm{slow}}\rVert^2)$ is conserved identically while a `+40x` burst in $u_{\mathrm{fast}}$ shrinks $\psi \propto \lVert u_{\mathrm{fast}}\rVert^{-2}$, shielding slow memory from shock spillover.
+
+4. **Directional Coherence & Conformal Step Gating (`CoherenceGate.lean`, `ConformalMetric.lean`):** Computes inner-product alignment between a learned actualizer $A$ and driving gradient $G = -\mathrm{err}$:
+
+   $$R_{\mathrm{coh}} = \frac{\lvert\langle A, G \rangle\rvert}{\lVert A\rVert\lVert G\rVert} \in [0, 1]$$
+
+   It throttles update step sizes via $r_{\mathrm{scale}} = (v_0 + \rho_{\mathrm{next}})^{-1/2}$ ($v_0 > 1/15$) and excess-surprise gating $e^{-S_{\mathrm{tot}}}$.
+
+
 
 ### Option C: `FiberBaseEquivariantLayer` (20D Internal Fiber / 4D Base Split)
 Introduced in the `SpacetimeExtension` layer (`pytorch/fiber_base_equivariant_layer.py`, `DiscreteWeyl/DimensionalReduction.lean`) for equivariant world-models, 3D/4D robotics control, and hierarchical bottlenecks on $\mathbb{R}^{24} \cong \mathbb{H}^6$:
