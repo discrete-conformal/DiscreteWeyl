@@ -1,8 +1,9 @@
 # DiscreteWeyl
 
-[![DOI](https://zenodo.org)](https://doi.org)
-[![License: CC0-1.0](https://shields.io)](http://creativecommons.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25870796.svg)](https://doi.org/10.5281/zenodo.25870796)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://)
 [![Verify DiscreteWeyl v3](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml/badge.svg)](https://github.com/discrete-conformal/DiscreteWeyl/actions/workflows/verify.yml)
+[![Lean 4](https://img.shields.io/badge/Lean-v4.14.0-blue.svg)](https://leanprover.github.io/)
 **Zero-axiom Lean 4 formalizations (23 coupled modules) and Python / PyTorch implementations (15 scripts) for non-dissipative neural stabilization, surge-proof causal state tracking, equivariant 20D/4D fiber splitting, and unconditionally valid discrete conformal geometry.**
 
 ---
@@ -193,4 +194,4 @@ docs/
 
 Released into the public domain under **CC0 1.0 Universal**. Anyone may copy, modify, distribute, or implement this work—including in commercial or proprietary systems—without permission or attribution requirements.
 
-* **Immutable Archive DOI:** `10.5281/zenodo.25665444`
+* **Immutable Archive DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25870796.svg)](https://doi.org/10.5281/zenodo.25870796)
