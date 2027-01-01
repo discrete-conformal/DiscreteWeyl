@@ -70,9 +70,24 @@ Designed for non-stationary, multi-sensor, or continual-learning sequence tasks 
 
 ### Option C: `FiberBaseEquivariantLayer` (20D Internal Fiber / 4D Base Split)
 Introduced in the `SpacetimeExtension` layer (`pytorch/fiber_base_equivariant_layer.py`, `DiscreteWeyl/DimensionalReduction.lean`) for equivariant world-models, 3D/4D robotics control, and hierarchical bottlenecks on $\mathbb{R}^{24} \cong \mathbb{H}^6$:
-1. **Exact Orthogonal Decomposition ($\mathbb{R}^{24} = \mathbb{R}^{20}_{\text{internal}} \oplus \mathbb{R}^4_{\text{base}}$):** Splits incoming 6-quaternion states into the weighted macroscopic quaternion $q_{\text{base}} \in \mathbb{H}$ and its orthogonal 20D complement $y_{\text{fiber}} \in \ker(\text{poolQuat}_w)$ (`pool_quat(y_fiber) == 0` to machine precision).
-2. **Zero Spillover & Left $2I \subset SU(2)$ Equivariance:** Real $6 \times 6$ slot mixing evolves internal features inside $\ker(\text{poolQuat}_w)$ without perturbing the macroscopic $S^3$ ray $\hat{q}$ or its 600-cell simplex projection $\Delta^{119}$, commuting identically with left $2I \subset SU(2)$ rotations (`equiv_err ~ 4.8e-7` in `float32`).
-3. **Coherent Spinor Amplitude Routing (`python/spinor_interference_600cell.py`):** For multi-hypothesis reasoning, lifting simplex probabilities $p_i$ to $SU(2)$-transported spinor amplitudes $\Psi_i = \sqrt{p_i}\,q_i$ enables constructive reinforcement ($q_B = +q_A$), destructive cancellation of contradictory paths ($q_B = -q_A \implies p = 0$), and classical probabilistic recovery when orthogonal ($q_B = i\,q_A$).
+
+1. **Exact Orthogonal Decomposition:** Splits incoming 6-quaternion states via the orthogonal decomposition:
+
+$$
+\mathbb{R}^{24} = \mathbb{R}^{20}_{\text{internal}} \oplus \mathbb{R}^4_{\text{base}}
+$$
+
+   into the weighted macroscopic quaternion $q_{\text{base}} \in \mathbb{H}$ and its orthogonal 20D complement $y_{\text{fiber}} \in \ker(\text{poolQuat}_w)$ (`pool_quat(y_fiber) == 0` to machine precision).
+
+
+
+2. **Zero Spillover & Left $2I \subset SU(2)$ Equivariance:** Real $6 \times 6$ slot mixing evolves internal features inside $\ker(\mathrm{poolQuat}_w)$ without perturbing the macroscopic $S^3$ ray $\hat{q}$ or its 600-cell simplex projection $\Delta^{119}$, commuting identically with left $2I \subset SU(2)$ rotations (`equiv_err ~ 4.8e-7` in `float32`).
+
+3. **Coherent Spinor Amplitude Routing (`python/spinor_interference_600cell.py`):** For multi-hypothesis reasoning, lifting simplex probabilities $p_i$ to $SU(2)$-transported spinor amplitudes $\Psi_i = \sqrt{p_i}\,q_i$ yields three distinct interference regimes:
+
+   $$q_B = +q_A \text{ (constructive)}, \qquad q_B = -q_A \implies p = 0 \text{ (destructive)}, \qquad q_B = i\,q_A \text{ (orthogonal)}$$
+
+
 
 ```python
 import torch
