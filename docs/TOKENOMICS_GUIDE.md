@@ -26,13 +26,18 @@ Every core invariant in `DiscreteWeyl` translates directly into a composable mec
    * *Guarantee:* Arbitrary supply or transaction spikes (`+15,000,000` units) leave epoch phase and append-only governance/novelty journals bit-for-bit invariant (`irr_clock_surge_invariance`).
 2. **Unconditional Dilution & Conversion Ratio Guardrail ($v_0 > 1/15$, `ConformalMetric.lean`):**
    * *Mechanism:* Parameterize minting/redemption scaling by the conformal vertex scale $r_v = (v_0 + \rho_v)^{-1/2}$ where $\rho_v \in [0, 1]$ is the EMA-smoothed utilization/commit rate and $v_0 > 1/15$ is an immutable protocol floor.
-   * *Guarantee:* Even under full utilization panic ($\rho \to 1$) versus idle liquidity ($\rho \to 0$), conversion/dilution ratios stay strictly bounded inside $r_{\max}/r_{\min} < 4$ (log-rapidity $\|\eta\| < \log 4$), mathematically forbidding $v_0 = 0$ reflexive death spirals.
+   * *Guarantee:* Even under full utilization panic ($\rho \to 1$) versus idle liquidity ($\rho \to 0$), conversion/dilution ratios stay strictly bounded inside $r_{\max}/r_{\min} < 4$ (log-rapidity $\lVert\eta\rVert < \log 4$), mathematically forbidding $v_0 = 0$ reflexive death spirals.
+$r_{\max}/r_{\min} < 4$ (log-rapidity $\|\eta\| < \log 4$), mathematically forbidding $v_0 = 0$ reflexive death spirals.
 3. **Exponential Frustration & Panic Throttling (`CoherenceGate.lean`):**
    * *Mechanism:* Gate emission and minting velocity by the Participatory Render Law $\Delta = \alpha_{\text{imp}} \cdot R(A, G) \cdot e^{-S}$, where $R \in [0, 1]$ measures alignment between actualizer reserves $A$ and demand flow $G$, and $S$ tracks systemic frustration/volatility.
    * *Guarantee:* During synthetic demand loops or adversarial noise bursts, $e^{-S} \to 0$ automatically throttles reflexive minting without halting healthy neighboring pools.
 4. **20D Internal Churn / 4D Macro Reserve Isolation (`DimensionalReduction.lean`, `MultiScale.lean`):**
-   * *Mechanism:* Represent multi-pool protocol state in $\mathbb{R}^{24} \cong \mathbb{H}^6$, evolving high-frequency market churn inside the 20D internal kernel $\ker(\text{poolQuat}_w)$ while anchoring macroscopic peg/treasury state in the 4D base $\mathbb{H} \to \mathbb{S}^3$, backed by energy-normalized Givens shock shields ($\psi \propto R / (1 + \|u_{\text{fast}}\|^2)$).
+   * *Mechanism:* Represent multi-pool protocol state in $\mathbb{R}^{24} \cong \mathbb{H}^6$, evolving high-frequency market churn inside the 20D internal kernel $\ker(\mathrm{poolQuat}_w)$ while anchoring macroscopic peg/treasury state in the 4D base $\mathbb{H} \to \mathbb{S}^3$, backed by energy-normalized Givens shock shields:
+
+     $$\psi \propto \frac{R}{1 + \lVert u_{\mathrm{fast}}\rVert^2}$$
+
    * *Guarantee:* High-frequency internal pool oscillations (`pool_quat(y_fiber) == 0`) have **identically zero spillover** onto the macroscopic reserve ray (`internalFiber_leaves_600cell_invariant`).
+
 5. **Anti-Resonant Vesting & Fee Detuning (`KAMActionAngle.lean`):**
    * *Mechanism:* Replace periodic rational schedules with golden-ratio frequencies ($\varphi^{-1}$) and nonlinear amplitude-to-phase detuning $\theta(r^2) = \omega + \alpha_{\text{imp}}\log(1 + r^2)$, breaking periodic mercenary front-running cycles (`golden_winding_irrational`).
 
