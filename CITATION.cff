@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use DiscreteWeyl in research or software, please cite it using this metadata."
-title: "DiscreteWeyl: Zero-Axiom Lean 4 Formalizations & PyTorch Suite for Discrete Conformal Geometry and Shock-Shielded Dynamics"
+title: "DiscreteWeyl: Zero-Axiom Lean 4 Formalizations & PyTorch Suite for Discrete Conformal Geometry, Equivariant 20D/4D Fiber Splitting, and Shock-Shielded Dynamics"
 authors:
   - family-names: "Forest"
     given-names: "A."
-version: "2.1.0"
-date-released: 2026-12-31
+version: "3.0.0"
+date-released: 2027-01-01
+doi: "10.5281/zenodo.25665444"
 license: CC0-1.0
 repository-code: "https://github.com/discrete-conformal/DiscreteWeyl"
 keywords:
@@ -15,7 +16,10 @@ keywords:
   - discrete-geometry
   - conformal-geometry
   - simplicial-gauge-theory
+  - regge-calculus
   - pytorch
   - geometric-deep-learning
+  - equivariant-neural-networks
   - active-inference
+  - tokenomics
   - public-domain
