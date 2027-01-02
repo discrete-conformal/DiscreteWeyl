@@ -19,8 +19,9 @@ The core engine formalizes a self-contained, non-dissipative dynamical system on
 
 ### Tier 2: Spacetime & Internal-Fiber Extension (`DiscreteWeyl/SpacetimeExtension.lean`, 7 Modules)
 The extension layer imports `UnifiedEngine.EngineConfig` without modifying any Tier 1 module, unfolding three additional structural regimes:
-* **Lorentzian Boosts & $4\pi$ Spinor Monodromy (`LorentzSpinorUnfolding`):** Maps conformal scale ratios $\eta = \log(r_1/r_2)$ to hyperbolic $SL(2,\mathbb{C})$ boosts bounded inside the light-cone rapidity cap $|\eta| < \log 4$, and proves $4\pi$ double-cover periodicity ($g^5 = -1$, $g^{10} = +1$) along the 24 primitive order-10 decagonal generators of $2I \subset S^3$.
-* **24D $\to$ 4D Fiber Bundle Decomposition (`DimensionalReduction`, `StandardModelFiber`, `AnomalyAndBreaking`):** Decomposes $\mathbb{R}^{24} \cong \mathbb{H}^6$ orthogonally into a 4D macroscopic base ($\mathbb{H} \to S^3 \to \Delta^{119}$) and a 20D internal kernel ($\ker(\text{poolQuat}_w)$) closed under left $SU(2)/2I$ actions, accommodating an $8 + 3 + 1 + 8 = 20$ parameter chart with 3-band anomaly cancellation and quadratic vacuum selection.
+
+* **Lorentzian Boosts & $4\pi$ Spinor Monodromy (`LorentzSpinorUnfolding`):** Maps conformal scale ratios $\eta = \log(r_1/r_2)$ to hyperbolic $SL(2,\mathbb{C})$ boosts bounded inside the light-cone rapidity cap $\lvert\eta\rvert < \log 4$, and proves $4\pi$ double-cover periodicity ($g^5 = -1$, $g^{10} = +1$) along the 24 primitive order-10 decagonal generators of $2I \subset S^3$.
+* **24D $\to$ 4D Fiber Bundle Decomposition (`DimensionalReduction`, `StandardModelFiber`, `AnomalyAndBreaking`):** Decomposes $\mathbb{R}^{24} \cong \mathbb{H}^6$ orthogonally into a 4D macroscopic base ($\mathbb{H} \to S^3 \to \Delta^{119}$) and a 20D internal kernel ($\ker(\mathrm{poolQuat}_w)$) closed under left $SU(2)/2I$ actions, accommodating an $8 + 3 + 1 + 8 = 20$ parameter chart with 3-band anomaly cancellation and quadratic vacuum selection.
 * **Finite-Impedance Bounds & Continuum Limit (`ImpedanceAndPredictions`, `ContinuumConvergence`):** Proves sub-linear refractive dispersion ($1 \le n(r^2) \le 1 + \alpha r^2$), caps core gravitational redshift at $0 < z < 3$ (replacing infinite event-horizon trapping with reflective ringdown boundaries), and proves $O(N_l^{-1/2})$ Cheeger–Müller–Schrader convergence of refined 600-cell Regge actions to the continuum 4D Einstein–Hilbert action.
 
 ---
@@ -29,8 +30,8 @@ The extension layer imports `UnifiedEngine.EngineConfig` without modifying any T
 
 | Component | Formal Status | Numerical Verification | Stability Class |
 | :--- | :--- | :--- | :--- |
-| **Core Algebra & Bounds (`Core 01–16`)** | 100% proven in Lean 4 (`UnifiedEngine.lean`) | Machine-precision verified (`~1e-14` to `1e-17`) | Unconditional algebraic invariance ($r_{\max}/r_{\min} < 4$) & discrete Lyapunov descent on fixed potentials |
-| **Extension Theorems (`Ext 17–23`)** | 100% proven in Lean 4 (`SpacetimeExtension.lean`) | Machine-precision verified (`verify_spacetime_extension.py`) | Subluminal boost horizon ($|\eta| < \log 4$), exact 20D kernel isolation, $z < 3$, and $O(N_l^{-1/2})$ asymptotic convergence |
+| **Core Algebra & Bounds (`Core 01–16`)** | 100% proven in Lean 4 (`UnifiedEngine.lean`) | Machine-precision verified (`~1e-14` to `1e-17`) | Unconditional algebraic invariance ($r_{\mathrm{max}}/r_{\mathrm{min}} < 4$) & discrete Lyapunov descent on fixed potentials |
+| **Extension Theorems (`Ext 17–23`)** | 100% proven in Lean 4 (`SpacetimeExtension.lean`) | Machine-precision verified (`verify_spacetime_extension.py`) | Subluminal boost horizon ($\lvert\eta\rvert < \log 4$), exact 20D kernel isolation, $z < 3$, and $O(N_l^{-1/2})$ asymptotic convergence |
 | **PyTorch Trainable Layers** | Exact forward symmetries (`O(d)` / `2I` equivariance) | Tested on OOD bursts (`+40x`), regime shifts, and 48-layer stacks | Non-dissipative norm preservation with coherence-gated entropy venting above `energy_ceiling` |
 | **Physical & Phenomenological Sims** | Coupled discrete PDE/ODE realizations of proved bounds | Verified in `python/*.py` (`kepler_weyl`, `ringdown`, `bounce`, `interference`) | Reference dynamical realizations; quantitative parameters (`tau`, `gamma_ema`, `dt`) are tunable per domain |
 
