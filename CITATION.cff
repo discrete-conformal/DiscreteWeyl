@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use DiscreteWeyl in research or software, please cite it using this metadata."
 title: "DiscreteWeyl: Zero-Axiom Lean 4 Formalizations & PyTorch Suite for Discrete Conformal Geometry, Equivariant 20D/4D Fiber Splitting, and Shock-Shielded Dynamics"
+abstract: "Zero-axiom Lean 4 formalizations (23 coupled modules) and standalone Python/PyTorch implementations (15 scripts) for non-dissipative neural stabilization, surge-proof causal state tracking, 2I-equivariant 20D/4D fiber splitting, and unconditionally valid discrete conformal geometry (CC0 1.0)."
 authors:
   - family-names: "Forest"
     given-names: "A."
@@ -8,6 +9,7 @@ version: "3.0.0"
 date-released: 2027-01-01
 doi: "10.5281/zenodo.25870796"
 license: CC0-1.0
+url: "https://discrete-conformal.github.io/DiscreteWeyl/"
 repository-code: "https://github.com/discrete-conformal/DiscreteWeyl"
 keywords:
   - lean4
